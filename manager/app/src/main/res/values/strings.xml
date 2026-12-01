@@ -1457,6 +1457,8 @@
     <string name="extension_status_needs_reboot">Changes take effect after reboot</string>
     <!-- Compact status row on a card: one short label plus one lifetime hint. -->
     <string name="extension_status_unsupported_short">Unsupported</string>
+    <!-- A loadable module (SuSFS) whose kernel handler exists but whose module is not loaded yet. -->
+    <string name="extension_status_not_loaded">Not loaded</string>
     <string name="extension_status_reboot_short">Needs reboot</string>
     <string name="extension_status_persistent_short">Survives reboot</string>
     <string name="extension_status_session_only_short">This boot only</string>

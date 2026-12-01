@@ -35,6 +35,17 @@ data class ExtensionDescriptor(
     @StringRes val summaryRes: Int? = null,
     val textKey: CustomTextKey? = null,
     val entry: ExtensionEntry = ExtensionEntry.Generic,
+    /**
+     * Keep [entry] reachable even when the kernel reports the extension as
+     * not supported.
+     *
+     * SuSFS needs this: its screen owns the loader that installs the module,
+     * and ksud reports the extension as unsupported until that module
+     * answers the ABI. Greying the card out would leave the user with no way
+     * in. Every other extension is a compile-time feature, so for them
+     * "unsupported" really is a dead end.
+     */
+    val openWhenUnsupported: Boolean = false,
 )
 
 /**
@@ -79,6 +90,9 @@ object ExtensionCatalog {
             summaryRes = R.string.extension_susfs_summary,
             textKey = CustomTextKey.EXTENSION_SUSFS,
             entry = ExtensionEntry.Screen(Route.SuSFS()),
+            // The SuSFS screen hosts the LKM loader, so it must be openable
+            // while the module is not loaded yet.
+            openWhenUnsupported = true,
         ),
         ExtensionDescriptor(
             wireName = "version_spoof",
